@@ -1,0 +1,958 @@
+\documentclass[12pt]{article}
+
+% ---------- Packages ----------
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\graphicspath{{../figures/}}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xepersian}
+
+% ---------- Page & Font ----------
+\geometry{margin=2.5cm}
+\settextfont{XB Niloofar} % or Vazirmatn, IRLotus, etc.
+\setlatintextfont{Times New Roman}
+
+% ---------- Math ----------
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+
+\vspace*{2cm}
+
+{\Large\bfseries
+پروژه معادلات دیفرانسیل با مشتقات جزئی
+\par}
+
+\vspace{1.5cm}
+
+{\large
+درس معادلات دیفرانسیل با مشتقات جزئی
+\par}
+
+\vspace{2cm}
+
+{\Large
+دانشگاه خوارزمی
+\par}
+
+\vspace{2cm}
+
+\begin{center}
+\textbf{استاد راهنما:}
+
+دکتر مریم محمدی\\
+\end{center}
+\vspace{1.5cm}
+\begin{center}
+\textbf{دانشجویان:}
+
+مهدی محمدی‌خواه\\
+محمد رضا افشار
+\end{center}
+
+
+\vfill
+
+\begin{center}
+\textbf{سال تحصیلی}\\
+۱۴۰۴–۱۴۰۵
+\end{center}
+
+\end{titlepage}
+
+\newpage
+    
+\tableofcontents
+\newpage
+\section{Part A – معادله گرما (شرایط مرزی دیریکله همگن)}
+
+مسئله به صورت زیر تعریف می‌شود:
+\[
+\frac{\partial u}{\partial t}
+=
+\alpha^2 \frac{\partial^2 u}{\partial x^2},
+\qquad 0<x<L,\ t>0
+\]
+\[
+u(0,t)=0,\qquad u(L,t)=0,\qquad t>0
+\]
+\[
+u(x,0)=f(x),\qquad 0<x<L
+\]
+
+\subsection*{روش جداسازی متغیرها}
+
+فرض می‌کنیم:
+\[
+u(x,t)=X(x)T(t)
+\]
+با جایگذاری در معادله گرما داریم:
+\[
+X(x)T'(t)=\alpha^2 X''(x)T(t)
+\]
+با تقسیم بر $\alpha^2 XT$:
+\[
+\frac{T'}{\alpha^2 T}=\frac{X''}{X}=-\lambda
+\]
+در نتیجه دو معادله زیر به‌دست می‌آید:
+\[
+X''+\lambda X=0,
+\qquad
+T'+\alpha^2\lambda T=0
+\]
+
+\subsection*{اعمال شرایط مرزی دیریکله}
+
+شرایط مرزی:
+\[
+X(0)=0,\qquad X(L)=0
+\]
+برای داشتن جواب غیر بدیهی، مقدار ویژه باید به صورت زیر باشد:
+\[
+\lambda_n=\left(\frac{n\pi}{L}\right)^2,
+\qquad n=1,2,\dots
+\]
+و توابع ویژه مکانی:
+\[
+X_n(x)=\sin\left(\frac{n\pi x}{L}\right)
+\]
+و بخش زمانی:
+\[
+T_n(t)=\exp\left(-\alpha^2\left(\frac{n\pi}{L}\right)^2 t\right)
+\]
+
+در نتیجه جواب کلی معادله گرما به صورت سری زیر نوشته می‌شود:
+\[
+u(x,t)=
+\sum_{n=1}^{\infty}
+B_n
+\sin\left(\frac{n\pi x}{L}\right)
+\exp\left(-\alpha^2\left(\frac{n\pi}{L}\right)^2 t\right)
+\]
+که ضرایب $B_n$ از شرط اولیه تعیین می‌شوند.
+
+\subsection*{محاسبه ضرایب فوریه}
+
+از شرط اولیه داریم:
+\[
+u(x,0)=f(x)=
+\sum_{n=1}^{\infty}
+B_n
+\sin\left(\frac{n\pi x}{L}\right)
+\]
+با استفاده از متعامد بودن توابع سینوسی روی بازه $[0,L]$:
+\[
+B_n=
+\frac{2}{L}
+\int_0^L
+f(x)\sin\left(\frac{n\pi x}{L}\right)\,dx,
+\qquad n=1,2,\dots
+\]
+در این پروژه ضرایب $B_n$ با استفاده از محاسبات نمادین در \lr{SymPy} محاسبه می‌شوند و در صورت سخت بودن انتگرال نمادین (مثلاً برای تابع تکه‌ای)، از محاسبه عددی استفاده می‌شود.
+
+%------------------------------------------------
+
+\subsection{حالت (i): \texorpdfstring{$f(x)=\sin\left(\frac{\pi x}{L}\right)$}{f(x)=sin(pi x/L)}}
+
+در این حالت شرط اولیه دقیقاً با اولین مود سینوسی منطبق است. بنابراین:
+\[
+f(x)=\sin\left(\frac{\pi x}{L}\right)
+\quad\Rightarrow\quad
+B_1=1,\qquad B_{n\neq1}=0
+\]
+پس جواب دقیق به صورت زیر است:
+\[
+u(x,t)=
+\sin\left(\frac{\pi x}{L}\right)
+\exp\left(-\alpha^2\left(\frac{\pi}{L}\right)^2 t\right)
+\]
+در ادامه با استفاده از محاسبات نمادین و عددی، نمودار $u(x,t)$ در زمان‌های خواسته‌شده رسم شده است.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case1/solution_t_0.1.png}
+\caption{$t=0.01$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case1/solution_t_0.01.png}
+\caption{$t=0.01$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case1/solution_t_0.5.png}
+\caption{$t=0.5$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case1/solution_t_0.05.png}
+\caption{$t=0.05$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case1/solution_t_1.0.png}
+\caption{$t=1.0$}
+\end{subfigure}
+
+\caption{جواب معادله گرما با شرایط مرزی دیریکله برای حالت (i) در پنج زمان مختلف.}
+\label{fig:heat-dirichlet-case1}
+\end{figure}
+%------------------------------------------------
+
+\subsection{حالت (ii): \texorpdfstring{$f(x)=x(L-x)$}{f(x)=x(L-x)}}
+
+در این حالت شرط اولیه یک تابع چندجمله‌ای است و به صورت سری سینوسی فوریه روی بازه $[0,L]$ بسط داده می‌شود:
+\[
+f(x)=
+\sum_{n=1}^{\infty}
+B_n
+\sin\left(\frac{n\pi x}{L}\right),
+\qquad
+B_n=
+\frac{2}{L}
+\int_0^L
+x(L-x)\sin\left(\frac{n\pi x}{L}\right)\,dx
+\]
+در نتیجه جواب معادله گرما:
+\[
+u(x,t)=
+\sum_{n=1}^{\infty}
+B_n
+\sin\left(\frac{n\pi x}{L}\right)
+\exp\left(-\alpha^2\left(\frac{n\pi}{L}\right)^2 t\right)
+\]
+ضرایب با \lr{SymPy} محاسبه و نمودارها در زمان‌های تعیین‌شده رسم شدند.
+
+\begin{figure}[H]
+\centering
+
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case2/solution_t_0.1.png}
+\caption{$t=0.01$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case2/solution_t_0.01.png}
+\caption{$t=0.01$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case2/solution_t_0.5.png}
+\caption{$t=0.5$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case2/solution_t_0.05.png}
+\caption{$t=0.05$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case2/solution_t_1.0.png}
+\caption{$t=1.0$}
+\end{subfigure}
+
+\caption{جواب معادله گرما با شرایط مرزی دیریکله برای حالت (ii) در پنج زمان مختلف.}
+\label{fig:heat-dirichlet-case2}
+\end{figure}
+%------------------------------------------------
+
+\subsection{حالت (iii): تابع تکه‌ای (پله‌ای)}
+
+شرط اولیه به صورت زیر تعریف می‌شود:
+\[
+f(x)=
+\begin{cases}
+1, & \dfrac{L}{4}<x<\dfrac{3L}{4},\\[6pt]
+0, & \text{otherwise}
+\end{cases}
+\]
+ضرایب سری سینوسی:
+\[
+B_n=
+\frac{2}{L}
+\int_0^L
+f(x)\sin\left(\frac{n\pi x}{L}\right)\,dx
+=
+\frac{2}{L}
+\int_{L/4}^{3L/4}
+\sin\left(\frac{n\pi x}{L}\right)\,dx
+\]
+به دلیل ناپیوستگی شرط اولیه، در مجموع‌های جزئی پدیده گیبس در نزدیکی نقاط پرش مشاهده می‌شود.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case3/solution_t_0.1.png}
+\caption{$t=0.01$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case3/solution_t_0.01.png}
+\caption{$t=0.01$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case3/solution_t_0.5.png}
+\caption{$t=0.5$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case3/solution_t_0.05.png}
+\caption{$t=0.05$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case3/solution_t_1.0.png}
+\caption{$t=1.0$}
+\end{subfigure}
+\caption{جواب معادله گرما (دیریکله) برای شرط اولیه پله‌ای؛ مشاهده نوسانات گیبس در زمان‌های کوچک.}
+\label{fig:heat-dirichlet-case3}
+\end{figure}
+    
+
+%------------------------------------------------
+
+\subsection{بررسی همگرایی (مجموع‌های جزئی)}
+
+برای بررسی همگرایی سری، مجموع‌های جزئی زیر محاسبه می‌شوند:
+\[
+u_N(x,t)=
+\sum_{n=1}^{N}
+B_n
+\sin\left(\frac{n\pi x}{L}\right)
+\exp\left(-\alpha^2\left(\frac{n\pi}{L}\right)^2 t\right)
+\]
+در این پروژه برای $N=5,10,20,50$ و در دو زمان $t=0.01$ و $t=0.5$ نمودارها رسم شده‌اند. انتظار می‌رود برای زمان‌های بزرگ‌تر همگرایی سریع‌تر باشد.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case3/convergence_t_0.01.png}
+\caption{$t=0.01$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case3/convergence_t_0.5.png}
+\caption{$t=0.5$}
+\end{subfigure}
+
+\caption{مقایسه همگرایی سری برای دو زمان مختلف.}
+\label{fig:heat-dirichlet-convergence-2}
+\end{figure}
+
+%------------------------------------------------
+
+\subsection{بیشینه دما و انرژی گرمایی کل}
+
+دو کمیت زیر بررسی می‌شوند:
+\[
+M(t)=\max_{0\le x\le L} u(x,t)
+\]
+\[
+E(t)=\int_0^L u(x,t)\,dx
+\]
+در محاسبات عددی، $u(x,t)$ روی شبکه‌ای از نقاط $x$ محاسبه شده، سپس $M(t)$ با بیشینه‌گیری و $E(t)$ با روش ذوزنقه‌ای تقریب زده می‌شود. در شرایط دیریکله همگن، با گذشت زمان هر دو کمیت کاهش می‌یابند.
+\begin{figure}[H]
+\centering
+% Replace with your actual metric plots
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case3/metrics_max_temperature.png}
+\caption{بیشینه دما $M(t)$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{heat_dirichlet/case3/metrics_total_heat.png}
+\caption{انرژی/گرمای کل $E(t)$}
+\end{subfigure}
+
+\caption{رفتار زمانی کمیت‌های $M(t)$ و $E(t)$ در شرایط مرزی دیریکله.}
+\label{fig:heat-dirichlet-metrics}
+\end{figure}
+
+
+\section{Part A – معادله گرما (شرایط مرزی نئومان همگن / مرز عایق)}
+
+مسئله به صورت زیر تعریف می‌شود:
+\[
+\frac{\partial u}{\partial t}
+=
+\alpha^2 \frac{\partial^2 u}{\partial x^2},
+\qquad 0<x<L,\ t>0
+\]
+\[
+\frac{\partial u}{\partial x}(0,t)=0,
+\qquad
+\frac{\partial u}{\partial x}(L,t)=0
+\]
+\[
+u(x,0)=f(x)
+\]
+
+\subsection*{جداسازی متغیرها}
+
+فرض می‌کنیم:
+\[
+u(x,t)=X(x)T(t)
+\]
+با جایگذاری:
+\[
+X T'=\alpha^2 X'' T
+\quad\Rightarrow\quad
+\frac{T'}{\alpha^2 T}=\frac{X''}{X}=-\lambda
+\]
+پس:
+\[
+X''+\lambda X=0,
+\qquad
+T'+\alpha^2\lambda T=0
+\]
+
+\subsection*{اعمال شرایط مرزی نئومان}
+
+شرایط مرزی:
+\[
+X'(0)=0,\qquad X'(L)=0
+\]
+برای جوابهای غیر بدیهی، مقادیر ویژه به صورت زیر هستند:
+\[
+\lambda_n=\left(\frac{n\pi}{L}\right)^2,
+\qquad n=0,1,2,\dots
+\]
+توابع ویژه مکانی:
+\[
+X_0(x)=1,
+\qquad
+X_n(x)=\cos\left(\frac{n\pi x}{L}\right)\quad (n\ge 1)
+\]
+و برای بخش زمانی:
+\[
+T_0(t)=1,
+\qquad
+T_n(t)=\exp\left(-\alpha^2\left(\frac{n\pi}{L}\right)^2 t\right)\quad (n\ge 1)
+\]
+
+بنابراین جواب کلی:
+\[
+u(x,t)=\frac{A_0}{2}
++\sum_{n=1}^{\infty}
+A_n
+\cos\left(\frac{n\pi x}{L}\right)
+\exp\left(-\alpha^2\left(\frac{n\pi}{L}\right)^2 t\right)
+\]
+که ضرایب $A_0,A_n$ از شرط اولیه تعیین می‌شوند.
+
+\subsection*{محاسبه ضرایب سری کسینوسی}
+
+از شرط اولیه $u(x,0)=f(x)$:
+\[
+f(x)=\frac{A_0}{2}+\sum_{n=1}^{\infty} A_n \cos\left(\frac{n\pi x}{L}\right)
+\]
+با استفاده از متعامد بودن توابع کسینوسی روی بازه $[0,L]$:
+\[
+A_0=\frac{2}{L}\int_0^L f(x)\,dx
+\]
+و برای $n\ge 1$:
+\[
+A_n=\frac{2}{L}\int_0^L f(x)\cos\left(\frac{n\pi x}{L}\right)\,dx
+\]
+در پیاده‌سازی، ابتدا محاسبه نمادین با \lr{SymPy} انجام می‌شود و در صورت نیاز از روش عددی استفاده می‌گردد.
+
+%------------------------------------------------
+
+\subsection{مسئله نئومان – حالت داده‌شده:
+\texorpdfstring{$f(x)=1+\cos\left(\frac{2\pi x}{L}\right)$}{f(x)=1+cos(2pi x/L)}}
+
+در این بخش شرط اولیه:
+\[
+f(x)=1+\cos\left(\frac{2\pi x}{L}\right)
+\]
+به صورت سری کسینوسی فوریه بسط داده می‌شود:
+\[
+f(x)=\frac{A_0}{2}+\sum_{n=1}^{\infty} A_n \cos\left(\frac{n\pi x}{L}\right)
+\]
+و سپس جواب:
+\[
+u(x,t)=\frac{A_0}{2}
++\sum_{n=1}^{\infty}
+A_n
+\cos\left(\frac{n\pi x}{L}\right)
+\exp\left(-\alpha^2\left(\frac{n\pi}{L}\right)^2 t\right)
+\]
+نمودارهای تکامل زمانی $u(x,t)$ برای زمان‌های مشخص‌شده رسم شدند.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{heat_neumann/case1/evolution_multi_time.png}
+\caption{تکامل زمانی جواب معادله گرما با شرایط مرزی نئومان برای $f(x)=1+\cos\left(\frac{2\pi x}{L}\right)$.}
+\label{fig:heat-neumann-case1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{heat_neumann/case1/long_time_limit_check.png}
+\caption{نزدیک شدن جواب نئومان به مقدار میانگین فضایی در زمان‌های بزرگ.}
+\label{fig:heat-neumann-longtime}
+\end{figure}
+%------------------------------------------------
+
+\subsection{مقایسه رفتار در زمان‌های بزرگ (دیریکله در برابر نئومان)}
+
+در شرایط مرزی دیریکله همگن، همه مودها دارای ضریب نمایی کاهنده هستند و مود ثابت وجود ندارد؛ بنابراین:
+\[
+\lim_{t\to\infty} u(x,t)=0
+\]
+
+اما در شرایط مرزی نئومان همگن، مود $n=0$ (تابع ثابت) وجود دارد و میرا نمی‌شود. از این رو:
+\[
+u(x,t)=\frac{A_0}{2}
++\sum_{n=1}^{\infty}
+A_n
+\cos\left(\frac{n\pi x}{L}\right)
+\exp\!\left(-\alpha^2\left(\frac{n\pi}{L}\right)^2 t\right)
+\quad\Rightarrow\quad
+\lim_{t\to\infty} u(x,t)=\frac{A_0}{2}
+\]
+و چون:
+\[
+A_0=\frac{2}{L}\int_0^L f(x)\,dx
+\]
+نتیجه می‌شود:
+\[
+\boxed{
+\lim_{t\to\infty} u(x,t)=\frac{1}{L}\int_0^L f(x)\,dx
+}
+\]
+برای $f(x)=1+\cos\left(\frac{2\pi x}{L}\right)$، میانگین فضایی برابر 1 است، پس:
+\[
+\boxed{\lim_{t\to\infty} u(x,t)=1}
+\]
+
+\section{Part B – معادله موج (نوسان ریسمان با دو سر ثابت)}
+
+مسئله به صورت زیر تعریف می‌شود:
+\[
+\frac{\partial^2 u}{\partial t^2}
+=
+c^2\frac{\partial^2 u}{\partial x^2},
+\qquad 0<x<L,\ t>0
+\]
+\[
+u(0,t)=0,\qquad u(L,t)=0
+\]
+\[
+u(x,0)=f(x),\qquad u_t(x,0)=g(x)
+\]
+
+\subsection*{جداسازی متغیرها}
+
+فرض می‌کنیم:
+\[
+u(x,t)=X(x)T(t)
+\]
+با جایگذاری در معادله موج:
+\[
+X T'' = c^2 X'' T
+\quad\Rightarrow\quad
+\frac{T''}{c^2 T}=\frac{X''}{X}=-\lambda
+\]
+پس دو معادله زیر به دست می‌آید:
+\[
+X''+\lambda X=0,
+\qquad
+T''+c^2\lambda T=0
+\]
+
+\subsection*{شرایط مرزی ثابت (دیریکله)}
+
+شرایط مرزی ریسمان:
+\[
+X(0)=0,\qquad X(L)=0
+\]
+بنابراین مقادیر ویژه و توابع ویژه مکانی:
+\[
+\lambda_n=\left(\frac{n\pi}{L}\right)^2,
+\qquad
+X_n(x)=\sin\left(\frac{n\pi x}{L}\right),
+\qquad n=1,2,\dots
+\]
+و حل زمانی:
+\[
+T_n(t)=
+A_n\cos\left(\frac{n\pi c}{L}t\right)
++
+B_n\sin\left(\frac{n\pi c}{L}t\right)
+\]
+
+در نتیجه، جواب کلی معادله موج:
+\[
+u(x,t)=
+\sum_{n=1}^{\infty}
+\Bigg[
+A_n\cos\left(\frac{n\pi c}{L}t\right)
++
+B_n\sin\left(\frac{n\pi c}{L}t\right)
+\Bigg]
+\sin\left(\frac{n\pi x}{L}\right)
+\]
+که ضرایب $A_n,B_n$ از شرایط اولیه تعیین می‌شوند.
+
+%------------------------------------------------
+
+\subsection{تعیین ضرایب از شرایط اولیه}
+
+از شرط اولیه جابجایی:
+\[
+u(x,0)=f(x)
+=
+\sum_{n=1}^{\infty}
+A_n
+\sin\left(\frac{n\pi x}{L}\right)
+\]
+با استفاده از متعامد بودن توابع سینوسی:
+\[
+A_n=
+\frac{2}{L}
+\int_0^L
+f(x)\sin\left(\frac{n\pi x}{L}\right)\,dx
+\]
+
+از شرط سرعت اولیه $u_t(x,0)=g(x)$ و با تعریف
+$\omega_n=\dfrac{n\pi c}{L}$:
+\[
+g(x)=
+\sum_{n=1}^{\infty}
+B_n\omega_n
+\sin\left(\frac{n\pi x}{L}\right)
+\]
+در نتیجه:
+\[
+B_n=
+\frac{2}{L\omega_n}
+\int_0^L
+g(x)\sin\left(\frac{n\pi x}{L}\right)\,dx
+=
+\frac{2}{n\pi c}
+\int_0^L
+g(x)\sin\left(\frac{n\pi x}{L}\right)\,dx
+\]
+در این پروژه ضرایب با \lr{SymPy} محاسبه می‌شوند و در صورت سخت بودن انتگرال نمادین، از محاسبه عددی استفاده می‌شود.
+
+%------------------------------------------------
+
+\subsection{حالت (i): ریسمان کشیده‌شده (Plucked)}
+
+در این حالت:
+\[
+g(x)=0
+\]
+و شکل اولیه ریسمان به صورت مثلثی است:
+\[
+f(x)=
+\begin{cases}
+\dfrac{2x}{L}, & 0\le x\le \dfrac{L}{2},\\[6pt]
+\dfrac{2(L-x)}{L}, & \dfrac{L}{2}<x\le L
+\end{cases}
+\]
+ضرایب سری از روابط:
+\[
+A_n=\frac{2}{L}\int_0^L f(x)\sin\left(\frac{n\pi x}{L}\right)\,dx,
+\qquad
+B_n=\frac{2}{n\pi c}\int_0^L g(x)\sin\left(\frac{n\pi x}{L}\right)\,dx
+\]
+به دست می‌آیند. چون $g(x)=0$، همه ضرایب $B_n=0$ می‌شوند. نمودار $u(x,t)$ در زمان‌های
+\[
+t=0,\ \frac{T}{4},\ \frac{T}{2},\ \frac{3T}{4},\ T,
+\qquad
+T=\frac{2L}{c}
+\]
+رسم شده است.
+
+\begin{figure}[H]
+\centering
+% Line 1
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{wave_fixed/case1/initial_condition.png}
+    \caption{\footnotesize شرط اولیه، شکل مثلثی ریسمان}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{wave_fixed/case1/snapshot_t_0.0.png}
+    \caption{\footnotesize $t=0$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{wave_fixed/case1/snapshot_t_0.5.png}
+    \caption{\footnotesize $t=T/4$}
+\end{subfigure}
+
+\vspace{0.7em}
+
+% Line 2
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{wave_fixed/case1/snapshot_t_1.0.png}
+    \caption{\footnotesize $t=T/2$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{wave_fixed/case1/snapshot_t_1.5.png}
+    \caption{\footnotesize $t=3T/4$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{wave_fixed/case1/snapshot_t_2.0.png}
+    \caption{\footnotesize $t=T$}
+\end{subfigure}
+
+\caption{تکامل نوسان ریسمان کشیده‌شده (Plucked) با شرایط اولیه مثلثی در زمان‌های مختلف یک دوره تناوب کامل.}
+\label{fig:wave-case1}
+\end{figure}
+%------------------------------------------------
+
+\subsection{حالت (ii): ریسمان ضربه‌خورده (Struck)}
+
+در این حالت:
+\[
+f(x)=0,
+\qquad
+g(x)=\sin\left(\frac{\pi x}{L}\right)
+\]
+چون $f(x)=0$، ضرایب $A_n=0$ می‌شوند و تنها ضرایب $B_n$ باقی می‌مانند:
+\[
+B_n=
+\frac{2}{n\pi c}
+\int_0^L
+g(x)\sin\left(\frac{n\pi x}{L}\right)\,dx
+\]
+سپس $u(x,t)$ در زمان‌های
+$t=0,\ \frac{T}{4},\ \frac{T}{2},\ \frac{3T}{4},\ T$
+رسم شده است.
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{wave_fixed/case2/initial_velocity.png}
+    \caption{شرط سرعت اولیه، شکل سینوسی}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{wave_fixed/case2/snapshot_t_0.0.png}
+    \caption{$t=0$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{wave_fixed/case2/snapshot_t_0.5.png}
+    \caption{$t=T/4$}
+\end{subfigure}
+
+\vspace{0.8em}
+
+\begin{subfigure}{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{wave_fixed/case2/snapshot_t_1.0.png}
+    \caption{$t=T/2$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{wave_fixed/case2/snapshot_t_1.5.png}
+    \caption{$t=3T/4$}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.31\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{wave_fixed/case2/snapshot_t_2.0.png}
+    \caption{$t=T$}
+\end{subfigure}
+
+\caption{تکامل نوسان ریسمان ضربه‌خورده (Struck) در زمان‌های مختلف یک دوره تناوب کامل.}
+\label{fig:wave-case2}
+\end{figure}
+%------------------------------------------------
+
+\subsection{حالت (iii): حرکت کلی}
+
+در این حالت:
+\[
+f(x)=\sin\left(\frac{\pi x}{L}\right),
+\qquad
+g(x)=\sin\left(\frac{2\pi x}{L}\right)
+\]
+ضرایب از روابط زیر به دست می‌آیند:
+\[
+A_n=\frac{2}{L}\int_0^L f(x)\sin\left(\frac{n\pi x}{L}\right)\,dx,
+\qquad
+B_n=\frac{2}{n\pi c}\int_0^L g(x)\sin\left(\frac{n\pi x}{L}\right)\,dx
+\]
+و پاسخ در زمان‌های
+$t=0,\ \frac{T}{4},\ \frac{T}{2},\ \frac{3T}{4},\ T$
+رسم شده است.
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.33\textwidth}
+    \centering
+    \includegraphics[width=0.95\textwidth]{wave_fixed/case3/initial_displacement.png}
+    \caption{شرط اولیه جابجایی}
+\end{subfigure}%
+\hfill
+\begin{subfigure}[t]{0.33\textwidth}
+    \centering
+    \includegraphics[width=0.95\textwidth]{wave_fixed/case3/initial_velocity.png}
+    \caption{شرط اولیه سرعت}
+\end{subfigure}%
+\hfill
+\begin{subfigure}[t]{0.33\textwidth}
+    \centering
+    \includegraphics[width=0.95\textwidth]{wave_fixed/case3/snapshot_t_0.0.png}
+    \caption{$t=0$}
+\end{subfigure}
+\caption{حرکت کلی ریسمان با ترکیب شرایط اولیه جابجایی و سرعت.}
+\label{fig:wave-case3}
+\end{figure}
+
+\subsection{انرژی مکانیکی و پایستگی انرژی}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.28\textwidth}
+    \centering
+    \includegraphics[width=0.95\textwidth]{wave_fixed/case1/energy.png}
+    \caption{شرط اولیه ۱}
+\end{subfigure}%
+\hfill
+\begin{subfigure}[t]{0.28\textwidth}
+    \centering
+    \includegraphics[width=0.95\textwidth]{wave_fixed/case2/energy.png}
+    \caption{شرط اولیه ۲}
+\end{subfigure}%
+\hfill
+\begin{subfigure}[t]{0.28\textwidth}
+    \centering
+    \includegraphics[width=0.95\textwidth]{wave_fixed/case3/energy.png}
+    \caption{شرط اولیه ۳}
+\end{subfigure}
+\caption{بررسی پایستگی انرژی $E(t)$ در معادله موج (باید تقریباً ثابت باشد).}
+\label{fig:wave-energy}
+\end{figure}
+برای معادله موج با دو سر ثابت، انرژی مکانیکی به صورت زیر تعریف می‌شود:
+\[
+E(t)=
+\frac{1}{2}
+\int_0^L
+\left[
+\left(\frac{\partial u}{\partial t}\right)^2
++
+c^2
+\left(\frac{\partial u}{\partial x}\right)^2
+\right]dx
+\]
+در محاسبات عددی، مشتق‌ها با تفاضل محدود و انتگرال با روش ذوزنقه‌ای تقریب زده می‌شود. انتظار تئوری این است که $E(t)$ ثابت باشد (پایستگی انرژی). بنابراین نمودار $E(t)$ باید تقریباً افقی باشد و تغییرات آن ناشی از خطای عددی و برش سری است.
+
+\section{دالامبر (ریسمان بی‌نهایت)}
+
+برای معادله موج روی بازه بی‌نهایت:
+\[
+u_{tt}=c^2 u_{xx},
+\qquad -\infty < x < \infty
+\]
+با شرایط اولیه:
+\[
+u(x,0)=f(x),
+\qquad
+u_t(x,0)=g(x)
+\]
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{wave_fixed/case1/energy.png}
+    \caption{حرکت کلی ریسمان با شرایط اولیه ۱}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{wave_fixed/case2/energy.png}
+    \caption{حرکت کلی ریسمان با شرایط اولیه ۲}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.32\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{wave_fixed/case3/energy.png}
+    \caption{حرکت کلی ریسمان با شرایط اولیه ۳}
+\end{subfigure}
+\caption{بررسی پایستگی انرژی $E(t)$ در معادله موج (باید تقریباً ثابت باشد).}
+\label{fig:wave-energy}
+\end{figure}
+
+\subsection*{فرمول دالامبر}
+
+جواب تحلیلی معادله موج روی ریسمان بی‌نهایت توسط فرمول دالامبر به صورت زیر داده می‌شود:
+\[
+u(x,t)=
+\frac{f(x-ct)+f(x+ct)}{2}
++
+\frac{1}{2c}
+\int_{x-ct}^{x+ct} g(s)\,ds
+\]
+
+در این پروژه با استفاده از \lr{SymPy}، مشتق‌های زمانی و مکانی $u_{tt}$ و $u_{xx}$ به‌صورت نمادین محاسبه شده و نشان داده می‌شود که:
+\[
+u_{tt}-c^2 u_{xx}=0
+\]
+بنابراین $u(x,t)$ واقعاً یک جواب معتبر برای معادله موج است.
+
+%------------------------------------------------
+
+\subsection{انیمیشن موج‌های رونده برای
+\texorpdfstring{$f(x)=e^{-x^2}$}{f(x)=exp(-x²)} و
+\texorpdfstring{$g(x)=0$}{g(x)=0}}
+
+در این حالت شرط اولیه سرعت صفر است:
+\[
+g(x)=0
+\]
+و فرمول دالامبر ساده می‌شود:
+\[
+u(x,t)=
+\frac{f(x-ct)+f(x+ct)}{2}
+\]
+با انتخاب:
+\[
+f(x)=e^{-x^2}
+\]
+دو موج گاوسی به صورت متقارن به سمت راست و چپ حرکت می‌کنند. در ادامه با استفاده از کتابخانه \lr{Matplotlib}، انیمیشن تغییرات $u(x,t)$ در زمان تولید و ذخیره شده است.
+
+\end{document}

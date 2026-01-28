@@ -1,0 +1,60 @@
+*.pyc
+/*/settings/local.py
+/*/settings/secret.py
+/*/static/
+/*/media/
+media/
+/dev.db
+/.coverage
+/cover/
+/coverage.xml
+/nosetests.xml
+dev.db
+celery
+*.swp
+*.swo
+log
+data
+# Compiled source #
+###################
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+*.mo
+
+# Packages #
+############
+# it's better to unpack these files and commit the raw source
+# git has its own built in compression methods
+*.7z
+*.dmg
+*.gz
+*.iso
+*.rar
+#*.tar
+*.zip
+
+# Logs and databases #
+######################
+*.log
+*.sqlite
+
+# OS generated files #
+######################
+.DS_Store
+ehthumbs.db
+Icon
+Thumbs.db
+.tmtags
+.idea
+vendor.tags
+tmtagsHistory
+*.sublime-project
+*.sublime-workspace
+.bundle
+.venv
+.vscode
+

@@ -1,0 +1,17 @@
+\contentsline {section}{\numberline {1}Part A – معادله گرما (شرایط مرزی دیریکله همگن)}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}حالت (i): $f(x)=\qopname \relax o{sin}\left (\frac {\pi x}{L}\right )$}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}حالت (ii): $f(x)=x(L-x)$}{5}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}حالت (iii): تابع تکه‌ای (پله‌ای)}{7}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}بررسی همگرایی (مجموع‌های جزئی)}{9}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}بیشینه دما و انرژی گرمایی کل}{9}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Part A – معادله گرما (شرایط مرزی نئومان همگن / مرز عایق)}{10}{section.2}%
+\contentsline {subsection}{\numberline {2.1}مسئله نئومان – حالت داده‌شده: $f(x)=1+\qopname \relax o{cos}\left (\frac {2\pi x}{L}\right )$}{11}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}مقایسه رفتار در زمان‌های بزرگ (دیریکله در برابر نئومان)}{13}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Part B – معادله موج (نوسان ریسمان با دو سر ثابت)}{14}{section.3}%
+\contentsline {subsection}{\numberline {3.1}تعیین ضرایب از شرایط اولیه}{15}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}حالت (i): ریسمان کشیده‌شده (Plucked)}{15}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}حالت (ii): ریسمان ضربه‌خورده (Struck)}{16}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}حالت (iii): حرکت کلی}{17}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}انرژی مکانیکی و پایستگی انرژی}{18}{subsection.3.5}%
+\contentsline {section}{\numberline {4}دالامبر (ریسمان بی‌نهایت)}{18}{section.4}%
+\contentsline {subsection}{\numberline {4.1}انیمیشن موج‌های رونده برای $f(x)=e^{-x^2}$ و $g(x)=0$}{19}{subsection.4.1}%
